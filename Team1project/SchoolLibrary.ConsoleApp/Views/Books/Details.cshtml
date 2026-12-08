@@ -1,14 +1,27 @@
-@model Book
+@model SchoolLibrary.Data.Models.Book
+
 @{
-    ViewData["Title"] = Model.Title;
+    ViewData["Title"] = "Детайли за книгата";
 }
 
-<div class="details">
-    <h2>@Model.Title</h2>
-    <p class="author">@Model.Author</p>
-    <p>№ @Model.Id</p>
-    <p class="@(Model.IsBorrowed ? "taken" : "free")">
-        @(Model.IsBorrowed ? "Заета" : "Налична")
-    </p>
-    <a class="add-link" asp-action="Index">← Назад към списъка</a>
-</div>
+<h1>@Model.Title</h1>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Автор</dt>
+    <dd class="col-sm-9">@Model.Author</dd>
+
+    <dt class="col-sm-3">Жанр</dt>
+    <dd class="col-sm-9">@Model.Genre.Name</dd>
+
+    <dt class="col-sm-3">Година</dt>
+    <dd class="col-sm-9">@Model.Year</dd>
+
+    <dt class="col-sm-3">Общ брой копия</dt>
+    <dd class="col-sm-9">@Model.TotalCopies</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Обратно към списъка
+</a>

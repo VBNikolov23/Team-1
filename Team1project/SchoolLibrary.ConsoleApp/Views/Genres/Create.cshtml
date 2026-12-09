@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Нов жанр";
+}
+
+<h2>Добавяне на жанр</h2>
+
+<p>Въведете името на новия жанр.</p>
+
+@if (ViewBag.Error != null)
+{
+    <div style="color: red;">
+        @ViewBag.Error
+    </div>
+}
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label for="name">Име на жанра</label>
+
+        <input type="text"
+               id="name"
+               name="name"
+               maxlength="50"
+               value="@ViewBag.Name" />
+    </div>
+
+    <br />
+
+    <button type="submit">
+        Добави
+    </button>
+
+</form>
+
+<p>
+    <a asp-action="Index">← Назад към списъка</a>
+</p>

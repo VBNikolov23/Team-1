@@ -1,0 +1,53 @@
+﻿using Microsoft.EntityFrameworkCore;
+using SchoolLibrary.Data.Models;
+using SchoolLibrary.Data;
+namespace SchoolLibrary.Data.Repositories;
+
+public class EfGenreRepository : IGenreRepository
+{
+    private readonly LibraryDbContext _context;
+
+    public EfGenreRepository(LibraryDbContext context)
+    {
+        _context = context;
+    }
+
+    public List<Genre> GetAll()
+    {
+        return _context.Genres
+            .Include(g => g.Books)
+            .OrderBy(g => g.Name)
+            .ToList();
+    }
+
+    public Genre? GetById(int id)
+    {
+        return _context.Genres
+            .Include(g => g.Books)
+            .FirstOrDefault(g => g.Id == id);
+    }
+
+    public bool NameExists(string name, int? exceptId = null)
+    {
+        return _context.Genres
+            .Any(g => g.Name == name &&
+                      (!exceptId.HasValue || g.Id != exceptId.Value));
+    }
+
+    public void Add(Genre genre)
+    {
+        _context.Genres.Add(genre);
+        _context.SaveChanges();
+    }
+
+    public void Update(Genre genre)
+    {
+        _context.SaveChanges();
+    }
+
+    public void Delete(Genre genre)
+    {
+        _context.Genres.Remove(genre);
+        _context.SaveChanges();
+    }
+}

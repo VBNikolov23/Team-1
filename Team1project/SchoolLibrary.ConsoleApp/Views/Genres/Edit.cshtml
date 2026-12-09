@@ -1,0 +1,42 @@
+﻿@model SchoolLibrary.Data.Models.Genre
+
+@{
+    ViewData["Title"] = "Преименуване на жанр";
+}
+
+<h2>Преименуване на жанр</h2>
+
+<p>Променете името на избрания жанр.</p>
+
+@if (ViewBag.Error != null)
+{
+    <div style="color: red;">
+        @ViewBag.Error
+    </div>
+}
+
+<form asp-action="Edit"
+      asp-route-id="@Model.Id"
+      method="post">
+
+    <div>
+        <label for="name">Име на жанра</label>
+
+        <input type="text"
+               id="name"
+               name="name"
+               maxlength="50"
+               value="@(ViewBag.Name ?? Model.Name)" />
+    </div>
+
+    <br />
+
+    <button type="submit">
+        Запази
+    </button>
+
+</form>
+
+<p>
+    <a asp-action="Index">← Назад към списъка</a>
+</p>
